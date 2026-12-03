@@ -33,3 +33,28 @@ trees.each do |tree|
 end
 
 puts part1
+
+pairs = trees.to_a.permutation(2)
+
+part2 = 0
+
+pairs.each do |a, b|
+  next if a[0] >= b[0]
+  next if a[1] > b[1]
+  dx = b[0] - a[0]
+  dy = b[1] - a[1]
+
+  # `a` is top left, `b` is top right
+
+  # this puts the bottom right corner at:
+  # (top right x - dy, top right y + dx)
+  next unless trees.include? Vector[b[0] - dy, b[1] + dx]
+
+  # and the bottom left corner at:
+  # (top left x - dy, top left y + dx)
+  next unless trees.include? Vector[a[0] - dy, a[1] + dx]
+
+  part2 += 1
+end
+
+puts part2
