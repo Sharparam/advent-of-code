@@ -10,7 +10,7 @@ def solve(barcode, size = 1)
   0.step(barcode.size - 1, size) do |i|
     instructions.each_char.with_index do |c, j|
       target = barcode[i + j]
-      next if target.nil?
+      break if target.nil?
       if c == ?? && target != ??
         instructions[j] = target
       elsif c != ?? && target != ?? && target != c
