@@ -11,9 +11,9 @@ def solve(barcode, size = 1)
     instructions.each_char.with_index do |c, j|
       target = barcode[i + j]
       next if target.nil?
-      if c == "?" && target != "?"
+      if c == ?? && target != ??
         instructions[j] = target
-      elsif c != "?" && target != "?" && target != c
+      elsif c != ?? && target != ?? && target != c
         # mismatch, try with bigger size
         return solve(barcode, size + 1)
       end
