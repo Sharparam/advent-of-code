@@ -69,17 +69,31 @@ class Microwave
   end
 end
 
-def solve(size, buttons, number = 0, numbers = Set.new)
+def part1(size, buttons, number = 0, numbers = Set.new)
   numbers.add number
 
   if size > 0
     buttons.each do |button|
       new_number = Microwave.new(number).tap { it.send(*button) }.number
-      solve(size - 1, buttons, new_number, numbers)
+      part1(size - 1, buttons, new_number, numbers)
     end
   end
 
   numbers.sum
 end
 
-puts solve(3, buttons)
+puts part1(3, buttons)
+
+states = buttons.map { [0, it] }
+numbers = Set.new [0]
+
+while states.any?
+  number, button = states.pop
+  numbers.add number
+  new_number = Microwave.new(number).tap { it.send(*button) }.number
+  next if new_number > 9999
+  next if numbers.include? new_number
+  buttons.each { |b| states.push [new_number, b] }
+end
+
+puts numbers.sum
