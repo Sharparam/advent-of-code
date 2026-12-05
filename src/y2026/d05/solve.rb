@@ -28,8 +28,8 @@ end
 class Microwave
   attr_reader :number
 
-  def initialize(number)
-    @number = number || 0
+  def initialize(number = 0)
+    @number = number
   end
 
   def push(digit)
@@ -69,26 +69,17 @@ class Microwave
   end
 end
 
-numbers = Set.new [0]
+def solve(size, buttons, number = 0, numbers = Set.new)
+  numbers.add number
 
-microwave = Microwave.new
-
-sequences = buttons.map { |b| [b] }
-sequences.concat buttons.repeated_permutation(2).to_a
-sequences.concat buttons.repeated_permutation(3).to_a
-
-dbg = []
-
-sequences.each do |sequence|
-  microwave.reset
-  sequence.each { |btns| microwave.send(*btns) }
-  if numbers.add?(microwave.number)
-    dbg.push [microwave.number, sequence]
+  if size > 0
+    buttons.each do |button|
+      new_number = Microwave.new(number).tap { it.send(*button) }.number
+      solve(size - 1, buttons, new_number, numbers)
+    end
   end
+
+  numbers.sum
 end
 
-dbg.sort_by { |d| d[0] }.each do |d|
-  # puts "#{d[0]}: #{d[1]}"
-end
-
-puts numbers.sum
+puts solve(3, buttons)
