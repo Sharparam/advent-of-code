@@ -3,7 +3,7 @@ require:
   - rubocop-rspec
 
 AllCops:
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 4.0
   ParserEngine: parser_prism
   DisplayStyleGuide: true
   NewCops: enable
