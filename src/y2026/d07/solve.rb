@@ -43,4 +43,5 @@ def get(locations, name)
 end
 
 puts get(locations, :SHOVEL)[:pos].to_a.join(',')
-puts get(locations, :X)[:pos].to_a.join(',')
+
+# TODO: Part 2 is evil and bad, see `solve.py`
