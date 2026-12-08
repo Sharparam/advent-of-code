@@ -16,8 +16,6 @@ end
 
 puts generated[start - 1, length]
 
-SIZES = 14_142_140.times.map { |step| SEED.size + (step * (step + 1) / 2) }
-
 def decode_step(n)
   offset = n - SEED.size - 1
   tr = (Math.sqrt((8 * offset) + 1).floor - 1) / 2
@@ -27,7 +25,8 @@ end
 def decode(n)
   return SEED[n - 1] if n <= SEED.size
   step = decode_step(n)
-  offset = n - SIZES[step - 1]
+  size = SEED.size + ((step - 1) * ((step - 1) + 1) / 2)
+  offset = n - size
 
   source_pos = step + (step - offset)
 
